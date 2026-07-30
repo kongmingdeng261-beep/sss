@@ -1,0 +1,6 @@
+content = open('src/components/GlobalSearch.tsx').read()
+content = content.replace("tags: ['片区规划']", "tags: ['空间实体', '片区规划']")
+content = content.replace("tags: [cat.title]", "tags: ['图层目录', cat.title]")
+content = content.replace("tags: [proj.type, proj.area]", "tags: ['业务对象', proj.type, proj.area]")
+content = content.replace("tags: ['经济指标', '当前值']", "tags: ['统计指标', '经济数据']")
+open('src/components/GlobalSearch.tsx', 'w').write(content)

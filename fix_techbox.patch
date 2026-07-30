@@ -1,0 +1,52 @@
+--- src/components/RightPanel.tsx
++++ src/components/RightPanel.tsx
+@@ -2,11 +2,15 @@
+ import { createPortal } from 'react-dom';
+-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
++import { ChevronLeft, ChevronRight, X, FileText } from 'lucide-react';
+ import { districtData } from '../data';
+ import { SimpleBarChart, GroupedBarChart, SvgDonutChart, ProgressBar } from './charts/Charts';
+ import TimeMachinePanel from './TimeMachinePanel';
+ 
+-const TechBox: React.FC<{ title: string, index: number, children: React.ReactNode }> = ({ title, index, children }) => (
+-  <div className="relative bg-gradient-to-br from-[#0a2355]/80 to-[#020b22]/95 border border-[#00e5ff]/20 p-4 pt-10 rounded-sm overflow-hidden group hover:border-[#00e5ff]/40 transition-colors shadow-[0_0_15px_rgba(0,229,255,0.05)]">
++const TechBox: React.FC<{ title: string, index: number, children: React.ReactNode }> = ({ title, index, children }) => {
++  const [showInfo, setShowInfo] = useState(false);
++
++  return (
++  <div className="relative bg-gradient-to-br from-[#0a2355]/80 to-[#020b22]/95 border border-[#00e5ff]/20 p-4 pt-10 pb-8 rounded-sm overflow-hidden group hover:border-[#00e5ff]/40 transition-colors shadow-[0_0_15px_rgba(0,229,255,0.05)]">
+     <div className="absolute top-0 left-0 w-2 h-2 border-t border-l border-[#00e5ff] opacity-70"></div>
+     <div className="absolute top-0 right-0 w-2 h-2 border-t border-r border-[#00e5ff] opacity-70"></div>
+@@ -24,8 +28,29 @@
+         {title}
+       </div>
+       <div className="flex-1"></div>
++      
++      <div className="relative mr-2 flex items-center justify-center">
++        <FileText 
++          className="w-3.5 h-3.5 text-[#00e5ff]/70 hover:text-white cursor-pointer transition-colors"
++          onMouseEnter={() => setShowInfo(true)}
++          onMouseLeave={() => setShowInfo(false)}
++        />
++        {showInfo && (
++          <div className="absolute top-full right-0 mt-1 w-48 bg-[#010916]/95 border border-[#00e5ff]/40 rounded p-2 text-[10px] text-blue-100/90 shadow-[0_4px_15px_rgba(0,229,255,0.2)] backdrop-blur-md z-[100] flex flex-col gap-1 pointer-events-none">
++            <div className="text-[#00e5ff] font-bold mb-0.5 border-b border-[#00e5ff]/20 pb-1">模块说明</div>
++            <div>来源单位：公共物业管理局</div>
++            <div>统计逻辑：</div>
++            <div>更新频率：每日</div>
++            <div>时效：2026年</div>
++          </div>
++        )}
++      </div>
++      
+       <div className="text-[#00e5ff]/30 text-[8px] font-mono pr-2">{'//////'}</div>
+     </div>
+     
+     <div className="relative z-10 w-full h-full flex flex-col">{children}</div>
++    <div className="absolute bottom-0 left-0 right-0 p-1.5 px-3 bg-[#0a2355]/40 border-t border-[#00e5ff]/10 text-[9px] text-[#00e5ff]/50 flex justify-between">
++      <span>来源系统：产业空间管理系统</span>
++    </div>
+   </div>
+-);
++  );
++};

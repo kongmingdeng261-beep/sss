@@ -1,0 +1,14 @@
+--- src/components/GlobalSearch.tsx
++++ src/components/GlobalSearch.tsx
+@@ -274,10 +274,10 @@
+                   <span className="ml-2">前往</span>
+                   <input type="text" className="w-8 h-6 bg-transparent border border-[#2d60ff]/50 rounded text-center text-white mx-1 outline-none" defaultValue="1" />
+                   <span>页</span>
+                 </div>
+-          </div>
+               </div>
+             )}
++          </div>
+     </div>
+   );
+ }

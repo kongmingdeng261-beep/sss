@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #020813;
+}
+
+/* Custom Scrollbar for tech panels */
+.tech-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tech-scrollbar::-webkit-scrollbar-track {
+  background: rgba(6, 17, 56, 0.5);
+  border-radius: 4px;
+}
+
+.tech-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(45, 96, 255, 0.6);
+  border-radius: 4px;
+}
+
+.tech-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.8);
+}
+
+/* Custom styles for Leaflet Tooltips */
+.leaflet-tooltip.custom-poi-tooltip {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.leaflet-tooltip-top.custom-poi-tooltip:before {
+  border-top-color: rgba(1, 9, 22, 0.95) !important;
+}

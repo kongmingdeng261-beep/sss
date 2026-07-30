@@ -1,0 +1,53 @@
+--- src/components/RightPanel.tsx
++++ src/components/RightPanel.tsx
+@@ -512,17 +512,6 @@
+   };
+ 
+   const renderContent = () => {
+-    if (selectedConsultation) {
+-      return (
+-        <div className="flex flex-col h-full w-full bg-gradient-to-br from-[#020b22]/95 to-[#051130]/95 backdrop-blur-md relative z-50">
+-          <TimeMachinePanel 
+-            onClose={() => setSelectedConsultation(null)} 
+-            projectName={selectedConsultation}
+-          />
+-        </div>
+-      );
+-    }
+-
+     if (checkedItems.length === 0) {
+       return (
+         <div className="flex flex-col p-6 h-full text-center items-center justify-center text-blue-200/60 text-sm leading-relaxed">
+@@ -587,14 +576,23 @@
+                     return (
+                       <div id={`item-${item.label}`} key={item.label} className="scroll-mt-4">
+                         <TechBox title={item.label} index={idx + 1}>
+-                          <div className="text-xs text-[#00e5ff]/50 font-mono text-center py-6 flex flex-col items-center gap-3">
+-                            <div>已开启会商项目：{item.label}</div>
+-                            <button 
+-                              onClick={() => setSelectedConsultation(item.label)}
+-                              className="px-4 py-1.5 bg-[#00e5ff]/20 border border-[#00e5ff]/50 text-[#00e5ff] rounded hover:bg-[#00e5ff]/40 transition-colors"
+-                            >
+-                              在右侧面板查看关联数据
+-                            </button>
+-                          </div>
++                          {selectedConsultation === item.label ? (
++                            <div className="h-[400px]">
++                              <TimeMachinePanel 
++                                onClose={() => setSelectedConsultation(null)} 
++                                projectName={item.label}
++                              />
++                            </div>
++                          ) : (
++                            <div className="text-xs text-[#00e5ff]/50 font-mono text-center py-6 flex flex-col items-center gap-3">
++                              <div>已开启会商项目：{item.label}</div>
++                              <button 
++                                onClick={() => setSelectedConsultation(item.label)}
++                                className="px-4 py-1.5 bg-[#00e5ff]/20 border border-[#00e5ff]/50 text-[#00e5ff] rounded hover:bg-[#00e5ff]/40 transition-colors"
++                              >
++                                展开关联数据
++                              </button>
++                            </div>
++                          )}
+                         </TechBox>
+                       </div>

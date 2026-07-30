@@ -1,0 +1,8 @@
+{
+  "name": "Remix 城市重点片区GIS平台",
+  "description": "城市规划与资源目录智询系统",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
